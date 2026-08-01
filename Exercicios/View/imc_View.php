@@ -57,10 +57,26 @@
         echo "<br> IMC: " . $resultado["imc"] . "<br>";
         echo "Faixa: " . $resultado["faixa"] . "<br>";
 
+        //Verificador recebe o metodo do objeto ja incluindo os parametros de peso / altura
+        $verificador = $obj_imcControl->enviar_Dados($peso, $altura);
 
-    } else {
-        echo "ERRRO";
-    } 
+        // exibe o status do INSERT(NO BANCO) 
+        echo $verificador['status'];
+
+
+
+    }
+    
+    $dados = $obj_imcControl->pegar_Dados();
+    echo "<h2> VALORES CADASTRADOS NO BANCO </h2>";
+
+    foreach ($dados as $row) {
+        echo "Peso: " . $row['peso'] . "<br>";
+        echo "Altura" . $row['altura'] . "<br>";
+        echo "-------------------------<br>";
+    }
+
+
     ?>
 </body>
 

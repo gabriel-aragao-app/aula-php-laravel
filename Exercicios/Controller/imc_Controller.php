@@ -1,9 +1,10 @@
 <?php
+require "../Model/imc_Model.php";
 # criar a classe;
     //Definir OBJ
 class imc_Controller {
 
-    // criar função/METODO para calcular imc
+    // criar função/METODO do controller para calcular imc
     public function CalculoIMC($peso, $altura) {
 
         
@@ -62,6 +63,7 @@ class imc_Controller {
                         $resultado ["faixa"] = "Algo Deu Errado, Tente Novamente!";
                         break;
                 }
+
             } else {
                     $resultado["faixa"] = "O peso e a altura devem ser valores positivos.";
             }
@@ -69,8 +71,34 @@ class imc_Controller {
         } else {
             $resultado["faixa"] = "O peso e a altura devem ser valores positivos.";
         }
+        
         return $resultado;
     }    
+
+    # enviar dados para MODEL
+    public function enviar_Dados($peso, $altura){
+
+        //instanciar o objeto
+        $model = new imc_Model();
+        
+        //METODO do objeto -> PASSANDO os parametros para o metodo do objeto
+        $resultadoModel = $model->processar_Dados($peso, $altura);
+
+        //return resultado
+        return $resultadoModel;
+    }
+
+    # pegar dados do Model
+    public function pegar_Dados(){
+
+        //instanciando o objeto
+        $model = new imc_Model();
+
+        //RETORNANDO RESULTADO DO METODO do objeto -> PEGANDO os resultados do metodo do objeto
+        return $model->selecionar_Dados();
+    }
+
+
 }
 
 ?>      
